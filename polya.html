@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pólya's Heuristics | Byungmin Chun</title>
+<style>
+:root {
+  --navy: #0D1B2A;
+  --navy-mid: #1A2E42;
+  --blue: #4A7FA5;
+  --blue-light: #7AAFC8;
+  --cream: #F8F7F4;
+  --text: #1A1A1A;
+  --text-muted: #5A6472;
+  --border: #D8DCE2;
+  --radius: 4px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.7;
+}
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 56px;
+}
+.nav-name { color: #fff; font-size: 15px; letter-spacing: 0.02em; text-decoration: none; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.65); text-decoration: none;
+  font-family: system-ui, sans-serif; font-size: 13px; letter-spacing: 0.04em; transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+
+.hero-bg { background: var(--navy); }
+.hero { color: #fff; padding: 3.5rem 2.5rem 3rem; max-width: 900px; margin: 0 auto; }
+.hero-label {
+  font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: 0.12em;
+  color: var(--blue-light); margin-bottom: 1rem; display: block;
+}
+.hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: normal; line-height: 1.2; margin-bottom: 1rem; }
+.hero p { font-family: system-ui, sans-serif; font-size: 15px; color: rgba(255,255,255,0.65); max-width: 680px; }
+.hero a { color: var(--blue-light); }
+
+.container { max-width: 900px; margin: 0 auto; padding: 0 2.5rem; }
+
+/* THE LIST, laid out as in the book: step label on the left, questions on the right */
+.sheet {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+  margin: 3rem 0 1rem; padding: 2.25rem 2.25rem 1.5rem;
+}
+.sheet-title { text-align: center; font-size: 22px; letter-spacing: 0.25em; margin-bottom: 1.5rem; }
+.step { display: grid; grid-template-columns: 210px 1fr; gap: 0 2rem; padding: 1.1rem 0; border-top: 1px solid var(--border); }
+.step:first-of-type { border-top: none; }
+.step-label { text-align: right; }
+.step-label .ord { display: block; font-weight: bold; margin-bottom: 0.3rem; }
+.step-label .gist { font-size: 15px; line-height: 1.5; color: #2A2A2A; }
+.step-head {
+  font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: 0.14em;
+  color: var(--blue); text-transform: uppercase; text-align: center; margin-bottom: 0.6rem;
+}
+.step-body p { margin-bottom: 0.55rem; }
+.step-body p:last-child { margin-bottom: 0; }
+.step-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff;
+  font-family: system-ui, sans-serif; font-size: 12px; margin-bottom: 0.4rem;
+}
+.source { font-family: system-ui, sans-serif; font-size: 12.5px; color: var(--text-muted); margin-bottom: 2rem; }
+.source a, .use a { color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--blue-light); }
+.use { font-family: system-ui, sans-serif; font-size: 14px; color: #2A2A2A; margin-bottom: 1rem; }
+
+footer {
+  margin-top: 3rem; padding: 2rem 2.5rem; text-align: center;
+  font-family: system-ui, sans-serif; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+  nav { height: auto; min-height: 56px; flex-wrap: wrap; padding: 0.5rem 1rem; }
+  .nav-links { gap: 0.4rem 0.9rem; flex-wrap: wrap; }
+  .hero { padding: 2.5rem 1rem 2rem; }
+  .container { padding: 0 1rem; }
+  .sheet { padding: 1.25rem 1rem; }
+  .step { grid-template-columns: 1fr; }
+  .step-label { text-align: left; margin-bottom: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="index.html">Byungmin Chun</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="cv.html">CV</a></li>
+    <li><a href="patterns.html">Animal Patterns</a></li>
+    <li><a href="ciet.html">CIET</a></li>
+    <li><a href="interfaces.html">Ions at Interfaces</a></li>
+    <li><a href="petrochemicals.html">Petrochemicals</a></li>
+    <li><a href="polya.html" class="active">Pólya</a></li>
+  </ul>
+</nav>
+
+<div class="hero-bg">
+  <div class="hero">
+    <span class="hero-label">Method · Heuristics · George Pólya</span>
+    <h1>How to Solve It</h1>
+    <p>
+      The list printed at the front of George Pólya's <em>How to Solve It</em> (pp. xvi–xvii).
+      Four steps, each with the questions a teacher would ask.
+    </p>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="sheet">
+    <div class="sheet-title">HOW TO SOLVE IT</div>
+
+    <div class="step">
+      <div class="step-label">
+        <span class="step-num">1</span>
+        <span class="ord">First.</span>
+        <span class="gist">You have to <em>understand</em> the problem.</span>
+      </div>
+      <div class="step-body">
+        <div class="step-head">Understanding the problem</div>
+        <p><em>What is the unknown? What are the data? What is the condition?</em></p>
+        <p>Is it possible to satisfy the condition? Is the condition sufficient to determine the unknown? Or is it insufficient? Or redundant? Or contradictory?</p>
+        <p>Draw a figure. Introduce suitable notation.</p>
+        <p>Separate the various parts of the condition. Can you write them down?</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">
+        <span class="step-num">2</span>
+        <span class="ord">Second.</span>
+        <span class="gist">Find the connection between the data and the unknown. You may be obliged to consider auxiliary problems if an immediate connection cannot be found. You should obtain eventually a <em>plan</em> of the solution.</span>
+      </div>
+      <div class="step-body">
+        <div class="step-head">Devising a plan</div>
+        <p>Have you seen it before? Or have you seen the same problem in a slightly different form?</p>
+        <p><em>Do you know a related problem?</em> Do you know a theorem that could be useful?</p>
+        <p><em>Look at the unknown!</em> And try to think of a familiar problem having the same or a similar unknown.</p>
+        <p><em>Here is a problem related to yours and solved before. Could you use it?</em> Could you use its result? Could you use its method? Should you introduce some auxiliary element in order to make its use possible?</p>
+        <p>Could you restate the problem? Could you restate it still differently? Go back to definitions.</p>
+        <p>If you cannot solve the proposed problem try to solve first some related problem. Could you imagine a more accessible related problem? A more general problem? A more special problem? An analogous problem? Could you solve a part of the problem? Keep only a part of the condition, drop the other part; how far is the unknown then determined, how can it vary? Could you derive something useful from the data? Could you think of other data appropriate to determine the unknown? Could you change the unknown or the data, or both if necessary, so that the new unknown and the new data are nearer to each other?</p>
+        <p>Did you use all the data? Did you use the whole condition? Have you taken into account all essential notions involved in the problem?</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">
+        <span class="step-num">3</span>
+        <span class="ord">Third.</span>
+        <span class="gist"><em>Carry out</em> your plan.</span>
+      </div>
+      <div class="step-body">
+        <div class="step-head">Carrying out the plan</div>
+        <p>Carrying out your plan of the solution, <em>check each step</em>. Can you see clearly that the step is correct? Can you prove that it is correct?</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">
+        <span class="step-num">4</span>
+        <span class="ord">Fourth.</span>
+        <span class="gist"><em>Examine</em> the solution obtained.</span>
+      </div>
+      <div class="step-body">
+        <div class="step-head">Looking back</div>
+        <p>Can you <em>check the result?</em> Can you check the argument?</p>
+        <p>Can you derive the result differently? Can you see it at a glance?</p>
+        <p>Can you use the result, or the method, for some other problem?</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="source">Quoted from G. Pólya, <em>How to Solve It: A New Aspect of Mathematical Method</em>, expanded Princeton Science Library edition, Princeton University Press, 2004, pp. xvi–xvii.</p>
+
+
+</div>
+
+<footer>
+  &copy; 2026 Byungmin Chun &nbsp;·&nbsp; Korea University, Seoul
+</footer>
+
+</body>
+</html>

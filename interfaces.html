@@ -68,6 +68,7 @@ section { padding: 3rem 0 1rem; }
 }
 .section-rule { flex: 1; height: 1px; background: var(--border); }
 h3 { font-family: system-ui, sans-serif; font-size: 18.5px; color: var(--navy-mid); margin: 1.5rem 0 0.6rem; }
+.lead-try { font-family: system-ui, sans-serif; font-size: 14.5px; color: var(--navy-mid); background: #EEF5FB; border-left: 3px solid var(--blue); padding: 0.6rem 0.9rem; border-radius: 2px; }
 p { margin-bottom: 1rem; }
 a { color: var(--blue); }
 .muted { color: var(--text-muted); }
@@ -171,11 +172,12 @@ footer {
   <a class="nav-name" href="index.html">Byungmin Chun</a>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
+    <li><a href="cv.html">CV</a></li>
     <li><a href="patterns.html">Animal Patterns</a></li>
     <li><a href="ciet.html">CIET</a></li>
-    <li><a href="surface-potential.html">Surface Potential</a></li>
-    <li><a href="proofs.html">Three Proofs</a></li>
     <li><a href="interfaces.html" class="active">Ions at Interfaces</a></li>
+    <li><a href="petrochemicals.html">Petrochemicals</a></li>
+    <li><a href="polya.html">Pólya</a></li>
   </ul>
 </nav>
 
@@ -197,6 +199,40 @@ footer {
     <div class="section-header">
       <span class="section-title">1 · When Mean Field Holds</span>
       <div class="section-rule"></div>
+    </div>
+    <p class="lead-try"><b>Try it first.</b> Drag the surface charge up and watch the coupling \(\Xi\) pass 1 and the mean field verdict change.
+      The lengths \(\ell_{GC}\), \(a\) and \(\ell_B\) are defined right after the figure.</p>
+    <h3>The electrode in three lengths</h3>
+    <div class="fig" id="elec3">
+      <p class="small muted" style="margin-bottom:0.5rem;">In water at 298 K, \(\ell_B\) is fixed. The surface charge \(\sigma\) is the only knob:
+        \(\ell_{GC}\propto1/\sigma\) falls fastest, \(a\propto\sigma^{-1/2}\) falls more slowly.</p>
+      <div class="presets" id="elecPresets">
+        <button data-sigma="0.2">0.2 &micro;C/cm&sup2;</button>
+        <button data-sigma="5">5 &micro;C/cm&sup2; (\(\Xi\approx1\))</button>
+        <button data-sigma="30" class="active">30 &micro;C/cm&sup2;</button>
+      </div>
+      <canvas id="elecScene" class="plot" style="height:300px;" role="img" aria-label="Side view of the electrode and its counterions drawn to scale at the chosen surface charge, with rulers for l_GC, a and l_B">Electrode and counterions at the chosen surface charge.</canvas>
+      <div class="controls">
+        <div class="ctl">
+          <label for="sigmaSlider">Surface charge \(\sigma\) <span class="val" id="sigmaVal"></span></label>
+          <input type="range" id="sigmaSlider" min="-1" max="1.6" step="0.01">
+          <div class="small muted">Charge per area on the electrode; in a capacitor picture \(\sigma=C(U-U_{PZC})\), so it grows with the electrode potential.</div>
+        </div>
+      </div>
+      <div class="readout" aria-live="polite">
+        <span>\(\ell_{GC}\): <b id="vGC"></b></span>
+        <span>\(a\): <b id="vA"></b></span>
+        <span>\(\ell_B\): <b id="vB"></b></span>
+        <span>\(\Xi=\ell_B/\ell_{GC}\): <b id="roXi"></b></span>
+        <span>\(\ell_B/a\): <b id="roBa"></b></span>
+        <span>Mean field: <b id="roVerdict"></b></span>
+      </div>
+      <p class="caption">Side view, drawn to scale (the view zooms; see the scale bar); ions are not to scale. The counterions follow the PB
+        density \(\propto1/(x+\ell_{GC})^2\) away from the electrode (drawn within about \(4\ell_{GC}\)), in a slice as deep as the layer; their
+        side by side spacing becomes regular as \(\Xi\) grows, and dashed circles mark the room each one keeps from its neighbours.
+        \(\ell_{GC}=3.57\text{ nm}/\sigma\) and \(a=4.00\text{ nm}/\sigma^{1/2}\) with \(\sigma\) in &micro;C/cm&sup2;, tied by \(a^2=2\pi\,\ell_B\,\ell_{GC}\):
+        the layer becomes thinner than the spacing at \(\sigma\approx0.8\), and the spacing reaches \(\ell_B\) at \(\sigma\approx31\). All numbers are my
+        calculation for water at 298 K. The bulk works the same way with \(\lambda_D\) in place of \(\ell_{GC}\) and \(d^3=4\pi\,\ell_B\lambda_D^2\).</p>
     </div>
     <p>
       Mean field (Poisson&ndash;Boltzmann) electrostatics lets each ion feel only the average potential of the others. This is fair when
@@ -690,38 +726,6 @@ footer {
     <p><strong>Why this breaks (B).</strong> If \(g=1\), neighbours ignore the ion and only their average matters: (B) is exact.
       The weight \(e^{\mp\ell_B/s}\) is 0.92 to 1.08 at 1 mM but 0.38 to 2.7 at the electrode (my calculation): like charges avoid the ion and
       opposite charges crowd it. This correlation hole and pairing tendency is what (B) leaves out.</p>
-    <h3>The electrode in three lengths</h3>
-    <div class="fig" id="elec3">
-      <p class="small muted" style="margin-bottom:0.5rem;">In water at 298 K, \(\ell_B\) is fixed. The surface charge \(\sigma\) is the only knob:
-        \(\ell_{GC}\propto1/\sigma\) falls fastest, \(a\propto\sigma^{-1/2}\) falls more slowly.</p>
-      <div class="presets" id="elecPresets">
-        <button data-sigma="0.2">0.2 &micro;C/cm&sup2;</button>
-        <button data-sigma="5">5 &micro;C/cm&sup2; (\(\Xi\approx1\))</button>
-        <button data-sigma="30" class="active">30 &micro;C/cm&sup2;</button>
-      </div>
-      <canvas id="elecScene" class="plot" style="height:300px;" role="img" aria-label="Side view of the electrode and its counterions drawn to scale at the chosen surface charge, with rulers for l_GC, a and l_B">Electrode and counterions at the chosen surface charge.</canvas>
-      <div class="controls">
-        <div class="ctl">
-          <label for="sigmaSlider">Surface charge \(\sigma\) <span class="val" id="sigmaVal"></span></label>
-          <input type="range" id="sigmaSlider" min="-1" max="1.6" step="0.01">
-          <div class="small muted">Charge per area on the electrode; in a capacitor picture \(\sigma=C(U-U_{PZC})\), so it grows with the electrode potential.</div>
-        </div>
-      </div>
-      <div class="readout" aria-live="polite">
-        <span>\(\ell_{GC}\): <b id="vGC"></b></span>
-        <span>\(a\): <b id="vA"></b></span>
-        <span>\(\ell_B\): <b id="vB"></b></span>
-        <span>\(\Xi=\ell_B/\ell_{GC}\): <b id="roXi"></b></span>
-        <span>\(\ell_B/a\): <b id="roBa"></b></span>
-        <span>Mean field: <b id="roVerdict"></b></span>
-      </div>
-      <p class="caption">Side view, drawn to scale (the view zooms; see the scale bar); ions are not to scale. The counterions follow the PB
-        density \(\propto1/(x+\ell_{GC})^2\) away from the electrode (drawn within about \(4\ell_{GC}\)), in a slice as deep as the layer; their
-        side by side spacing becomes regular as \(\Xi\) grows, and dashed circles mark the room each one keeps from its neighbours.
-        \(\ell_{GC}=3.57\text{ nm}/\sigma\) and \(a=4.00\text{ nm}/\sigma^{1/2}\) with \(\sigma\) in &micro;C/cm&sup2;, tied by \(a^2=2\pi\,\ell_B\,\ell_{GC}\):
-        the layer becomes thinner than the spacing at \(\sigma\approx0.8\), and the spacing reaches \(\ell_B\) at \(\sigma\approx31\). All numbers are my
-        calculation for water at 298 K. The bulk works the same way with \(\lambda_D\) in place of \(\ell_{GC}\) and \(d^3=4\pi\,\ell_B\lambda_D^2\).</p>
-    </div>
   </section>
 
   <!-- 2. ROUGHENING -->
@@ -729,6 +733,43 @@ footer {
     <div class="section-header">
       <span class="section-title">2 · Why a Growing Surface Roughens</span>
       <div class="section-rule"></div>
+    </div>
+    <p class="lead-try"><b>Try it first.</b> Press Play to see a wide bump grow. Then pick Narrow bump and play again to see it heal, and move the field and stress sliders to see which one wins.</p>
+    <div class="fig" id="lsa">
+      <div class="presets" id="presets">
+        <button data-preset="wide" class="active">Wide bump (qualitatively Fig. 7b)</button>
+        <button data-preset="narrow">Narrow bump (qualitatively Fig. 7c)</button>
+        <button data-preset="stiff">Stiffer electrolyte</button>
+      </div>
+      <canvas id="bumpCanvas" class="plot" style="height:300px;" role="img" aria-label="A bumpy metal surface under a solid electrolyte. Blue arrows bring ions onto crests (field); red arrows: ions leave the compressed crests for the valleys (stress). Play shows the bumps growing or healing.">Bumpy surface with field and stress arrows.</canvas>
+      <div class="actions">
+        <button id="playBtn">Play</button>
+        <input type="range" id="tSlider" min="0" max="3" step="0.01" value="0" aria-label="time" style="flex:1; min-width:120px; accent-color: var(--blue);">
+        <span class="small muted">t = <span id="tVal"></span></span>
+      </div>
+      <div class="controls">
+        <div class="ctl"><label for="kSlider">Bump width \(2\pi/k\) <span class="val" id="kVal"></span></label><input type="range" id="kSlider" min="0.3" max="2.4" step="0.01">
+          <div class="small muted">Move right for narrower bumps (larger \(k\)).</div></div>
+        <div class="ctl"><label for="aSlider">\(\omega_0\): field <span class="val" id="aVal"></span></label><input type="range" id="aSlider" min="0.5" max="3" step="0.01">
+          <div class="small muted">Ions crowd onto crests; rises with the applied current (others fixed).</div></div>
+        <div class="ctl"><label for="cSlider">\(\omega_4\): stress <span class="val" id="cVal"></span></label><input type="range" id="cSlider" min="0.2" max="3" step="0.01">
+          <div class="small muted">The solid electrolyte presses on crests; rises with its stiffness (others fixed).</div></div>
+      </div>
+      <div class="terms">
+        <span style="color:#2C6283;">Field part \(\omega_0+\omega_2k^2\)</span><div class="lbar"><span id="barF" style="background:#2C6283;"></span></div><b id="vF"></b>
+        <span style="color:#C0473A;">Stress part \(\omega_4k^4\)</span><div class="lbar"><span id="barS" style="background:#C0473A;"></span></div><b id="vS"></b>
+      </div>
+      <p class="small" id="verdict" style="margin-top:0.5rem;"></p>
+      <div class="readout" aria-live="polite">
+        <span>Net rate \(\omega=\) field \(-\) stress: <b id="vW"></b></span>
+        <span>\(k_c\): <b id="vKc"></b> (critical width <b id="vLc"></b>)</span>
+      </div>
+      <p class="caption">Schematic after [2] Fig. 7b, c (p.19): the arrows show which process wins, not computed fluxes. Blue arrows: the field brings
+        more ions to crests, so they grow. Red arrows: stress raises the cost of metal at the compressed crest, so the crest dissolves and ions move
+        along the surface to the valleys, where they deposit; the bump heals ([2] p.19). Arrow lengths show the two parts of
+        \(\omega(k)\simeq\omega_0+\omega_2k^2-\omega_4k^4\), each relative to the larger one. The numbers are dimensionless and chosen for illustration
+        (\(\omega_2=1\)), not those of Fig. 7. Play multiplies the bump height by \(e^{\omega t}\) (capped for display). The formula is a small \(k\)
+        expansion (valid below about \(k=\pi/2\)), so the narrow end is only qualitative.</p>
     </div>
     <p>
       Dobkin and Fraggedakis [2] grow Li from a solid electrolyte at constant current and ask whether a slightly rough, growing surface
@@ -794,42 +835,6 @@ footer {
           <tr><td>\(k_c\)</td><td>where field and stress cancel, \(\omega=0\): wider bumps grow, narrower ones heal.</td></tr>
         </tbody>
       </table>
-    </div>
-    <div class="fig" id="lsa">
-      <div class="presets" id="presets">
-        <button data-preset="wide" class="active">Wide bump (qualitatively Fig. 7b)</button>
-        <button data-preset="narrow">Narrow bump (qualitatively Fig. 7c)</button>
-        <button data-preset="stiff">Stiffer electrolyte</button>
-      </div>
-      <canvas id="bumpCanvas" class="plot" style="height:300px;" role="img" aria-label="A bumpy metal surface under a solid electrolyte. Blue arrows bring ions onto crests (field); red arrows: ions leave the compressed crests for the valleys (stress). Play shows the bumps growing or healing.">Bumpy surface with field and stress arrows.</canvas>
-      <div class="actions">
-        <button id="playBtn">Play</button>
-        <input type="range" id="tSlider" min="0" max="3" step="0.01" value="0" aria-label="time" style="flex:1; min-width:120px; accent-color: var(--blue);">
-        <span class="small muted">t = <span id="tVal"></span></span>
-      </div>
-      <div class="controls">
-        <div class="ctl"><label for="kSlider">Bump width \(2\pi/k\) <span class="val" id="kVal"></span></label><input type="range" id="kSlider" min="0.3" max="2.4" step="0.01">
-          <div class="small muted">Move right for narrower bumps (larger \(k\)).</div></div>
-        <div class="ctl"><label for="aSlider">\(\omega_0\): field <span class="val" id="aVal"></span></label><input type="range" id="aSlider" min="0.5" max="3" step="0.01">
-          <div class="small muted">Ions crowd onto crests; rises with the applied current (others fixed).</div></div>
-        <div class="ctl"><label for="cSlider">\(\omega_4\): stress <span class="val" id="cVal"></span></label><input type="range" id="cSlider" min="0.2" max="3" step="0.01">
-          <div class="small muted">The solid electrolyte presses on crests; rises with its stiffness (others fixed).</div></div>
-      </div>
-      <div class="terms">
-        <span style="color:#2C6283;">Field part \(\omega_0+\omega_2k^2\)</span><div class="lbar"><span id="barF" style="background:#2C6283;"></span></div><b id="vF"></b>
-        <span style="color:#C0473A;">Stress part \(\omega_4k^4\)</span><div class="lbar"><span id="barS" style="background:#C0473A;"></span></div><b id="vS"></b>
-      </div>
-      <p class="small" id="verdict" style="margin-top:0.5rem;"></p>
-      <div class="readout" aria-live="polite">
-        <span>Net rate \(\omega=\) field \(-\) stress: <b id="vW"></b></span>
-        <span>\(k_c\): <b id="vKc"></b> (critical width <b id="vLc"></b>)</span>
-      </div>
-      <p class="caption">Schematic after [2] Fig. 7b, c (p.19): the arrows show which process wins, not computed fluxes. Blue arrows: the field brings
-        more ions to crests, so they grow. Red arrows: stress raises the cost of metal at the compressed crest, so the crest dissolves and ions move
-        along the surface to the valleys, where they deposit; the bump heals ([2] p.19). Arrow lengths show the two parts of
-        \(\omega(k)\simeq\omega_0+\omega_2k^2-\omega_4k^4\), each relative to the larger one. The numbers are dimensionless and chosen for illustration
-        (\(\omega_2=1\)), not those of Fig. 7. Play multiplies the bump height by \(e^{\omega t}\) (capped for display). The formula is a small \(k\)
-        expansion (valid below about \(k=\pi/2\)), so the narrow end is only qualitative.</p>
     </div>
   </section>
 

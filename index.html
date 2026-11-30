@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +17,6 @@
   --radius: 4px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
 body {
   font-family: 'Georgia', 'Times New Roman', serif;
   background: var(--cream);
@@ -34,12 +33,7 @@ nav {
   padding: 0 2.5rem;
   height: 56px;
 }
-.nav-name {
-  color: #fff;
-  font-size: 15px;
-  font-weight: normal;
-  letter-spacing: 0.02em;
-}
+.nav-name { color: #fff; font-size: 15px; letter-spacing: 0.02em; text-decoration: none; }
 .nav-links { display: flex; gap: 2rem; list-style: none; }
 .nav-links a {
   color: rgba(255,255,255,0.65);
@@ -49,325 +43,86 @@ nav {
   letter-spacing: 0.04em;
   transition: color 0.2s;
 }
-.nav-links a:hover { color: #fff; }
+.nav-links a:hover, .nav-links a.active { color: #fff; }
 
 /* HERO */
-.hero {
-  background: var(--navy);
-  color: #fff;
-  padding: 5rem 2.5rem 4rem;
-  max-width: 900px;
-  margin: 0 auto;
-}
+.hero-bg { background: var(--navy); }
+.hero { color: #fff; padding: 5rem 2.5rem 4rem; max-width: 900px; margin: 0 auto; }
 .hero-label {
-  font-family: system-ui, sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: var(--blue-light);
-  margin-bottom: 1.25rem;
-  display: block;
+  font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: 0.12em;
+  color: var(--blue-light); margin-bottom: 1.25rem; display: block;
 }
-.hero h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: normal;
-  line-height: 1.2;
-  margin-bottom: 1.25rem;
-  color: #fff;
-}
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: normal; line-height: 1.2; margin-bottom: 1.25rem; }
 .hero-sub {
-  font-family: system-ui, sans-serif;
-  font-size: 15px;
-  color: rgba(255,255,255,0.6);
-  max-width: 540px;
-  line-height: 1.7;
-  margin-bottom: 2rem;
+  font-family: system-ui, sans-serif; font-size: 15px; color: rgba(255,255,255,0.65);
+  max-width: 600px; line-height: 1.7; margin-bottom: 2rem;
 }
-.hero-contacts {
-  display: flex; gap: 1.5rem; flex-wrap: wrap;
-  font-family: system-ui, sans-serif;
-  font-size: 13px;
-}
+.hero-contacts { display: flex; gap: 1.5rem; flex-wrap: wrap; font-family: system-ui, sans-serif; font-size: 13px; }
 .hero-contacts a {
-  color: var(--blue-light);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(122,175,200,0.3);
-  padding-bottom: 1px;
-  transition: border-color 0.2s;
+  color: var(--blue-light); text-decoration: none;
+  border-bottom: 1px solid rgba(122,175,200,0.3); padding-bottom: 1px;
 }
 .hero-contacts a:hover { border-color: var(--blue-light); }
 
-/* MAIN WRAPPER */
-.container {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0 2.5rem;
-}
-
-/* SECTION */
-section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
-section:last-child { border-bottom: none; }
-
-.section-header {
-  display: flex; align-items: baseline; gap: 1rem;
-  margin-bottom: 2rem;
-}
+.container { max-width: 900px; margin: 0 auto; padding: 0 2.5rem; }
+section { padding: 3.5rem 0 1rem; }
+.section-header { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem; }
 .section-title {
-  font-size: 11px;
-  font-family: system-ui, sans-serif;
-  letter-spacing: 0.12em;
-  color: var(--blue);
-  text-transform: uppercase;
-  flex-shrink: 0;
-  width: 140px;
+  font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--blue); white-space: nowrap;
 }
 .section-rule { flex: 1; height: 1px; background: var(--border); }
+.about-text { font-size: 17px; line-height: 1.8; color: #2A2A2A; max-width: 680px; }
+.about-text + .about-text { margin-top: 1rem; }
+.about-text a { color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--blue-light); }
 
-/* ABOUT */
-.about-text {
-  padding-left: 156px;
-  font-size: 17px;
-  line-height: 1.8;
-  color: #2A2A2A;
-  max-width: 640px;
+/* TOPIC CARDS */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+.card {
+  display: flex; flex-direction: column;
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.25rem 1.25rem 1.1rem; text-decoration: none; color: var(--text);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
+.card:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(13,27,42,0.08); }
+.thumb { display: block; width: calc(100% + 2.5rem); margin: -1.25rem -1.25rem 1rem; height: auto; border-bottom: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; }
+.card { overflow: hidden; }
+.card-num { font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: 0.12em; color: var(--blue); margin-bottom: 0.4rem; }
+.card-title { font-size: 19px; line-height: 1.3; margin-bottom: 0.5rem; }
+.card-desc { font-family: system-ui, sans-serif; font-size: 13.5px; color: var(--text-muted); line-height: 1.55; flex: 1; }
+.card-go { font-family: system-ui, sans-serif; font-size: 12.5px; color: var(--blue); margin-top: 0.9rem; }
+.more { font-family: system-ui, sans-serif; font-size: 13px; color: var(--text-muted); margin-top: 1.25rem; }
+.more a { color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--blue-light); }
 
-/* TIMELINE */
-.timeline { padding-left: 156px; }
-.timeline-item { position: relative; padding-bottom: 2.25rem; }
-.timeline-item:last-child { padding-bottom: 0; }
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: -24px; top: 6px;
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--blue);
-  border: 2px solid var(--cream);
-  box-shadow: 0 0 0 1px var(--blue);
-}
-.timeline-item::after {
-  content: '';
-  position: absolute;
-  left: -21px; top: 13px;
-  width: 1px;
-  height: calc(100% - 8px);
-  background: var(--border);
-}
-.timeline-item:last-child::after { display: none; }
-.tl-date {
-  font-family: system-ui, sans-serif;
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 2px;
-}
-.tl-title {
-  font-size: 15px;
-  font-weight: bold;
-  font-family: 'Georgia', serif;
-  color: var(--text);
-  margin-bottom: 1px;
-}
-.tl-org {
-  font-family: system-ui, sans-serif;
-  font-size: 13px;
-  color: var(--blue);
-  margin-bottom: 6px;
-}
-.tl-desc {
-  font-family: system-ui, sans-serif;
-  font-size: 13.5px;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-.tl-desc li { margin-left: 1.1rem; margin-top: 3px; }
-.skill-card-items a, .conf-list a, .tl-org a, .tl-desc a { color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--blue-light); }
-.skill-card-items a:hover, .conf-list a:hover, .tl-org a:hover, .tl-desc a:hover { color: var(--navy); }
-
-/* SKILLS */
-.skills-grid {
-  padding-left: 156px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1rem;
-}
-.skill-card {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1rem 1.1rem;
-}
-.skill-card-label {
-  font-family: system-ui, sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--blue);
-  margin-bottom: 6px;
-}
-.skill-card-items {
-  font-family: system-ui, sans-serif;
-  font-size: 13.5px;
-  color: var(--text);
-  line-height: 1.6;
-}
-
-/* CONFERENCES */
-.conf-list {
-  padding-left: 156px;
-  list-style: none;
-}
-.conf-list li {
-  font-family: system-ui, sans-serif;
-  font-size: 13.5px;
-  color: var(--text-muted);
-  line-height: 1.6;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  gap: 1rem;
-  align-items: baseline;
-}
-.conf-list li:last-child { border-bottom: none; }
-.conf-tag {
-  flex-shrink: 0;
-  font-size: 11px;
-  font-family: system-ui, sans-serif;
-  background: var(--navy);
-  color: rgba(255,255,255,0.8);
-  border-radius: 2px;
-  padding: 2px 7px;
-  letter-spacing: 0.04em;
-}
-.conf-tag.oral { background: var(--blue); }
-
-/* TOOL: TIME CONVERTER */
-.tool-wrapper { padding-left: 156px; }
-.tool-box {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-}
-.tool-intro {
-  font-family: system-ui, sans-serif;
-  font-size: 13px;
-  color: var(--text-muted);
-  margin-bottom: 1.25rem;
-}
-.tc-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1.25rem; align-items: center; }
-.tc-controls select, .tc-controls input {
-  font-family: system-ui, sans-serif;
-  font-size: 13px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 6px 10px;
-  background: var(--cream);
-  color: var(--text);
-  height: 34px;
-}
-.tc-controls select { flex: 1; min-width: 140px; }
-.tc-controls input { flex: 1; min-width: 110px; }
-.tc-now-btn {
-  font-family: system-ui, sans-serif;
-  font-size: 12px;
-  padding: 0 14px;
-  height: 34px;
-  background: var(--navy);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius);
-  cursor: pointer;
-  white-space: nowrap;
-}
-.tc-now-btn:hover { background: var(--navy-mid); }
-.tc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
-.tc-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0.8rem 0.9rem;
-  background: var(--cream);
-  position: relative;
-}
-.tc-card.source-card { border-color: var(--blue); background: #EEF5FB; }
-.tc-card .rm-btn {
-  position: absolute; top: 6px; right: 6px;
-  font-size: 14px; line-height: 1;
-  background: none; border: none; cursor: pointer;
-  color: #aaa; display: none;
-}
-.tc-card:hover .rm-btn { display: block; }
-.tc-card.source-card .rm-btn { display: none !important; }
-.tc-city { font-size: 13px; font-weight: bold; font-family: system-ui, sans-serif; }
-.tc-country { font-size: 11px; color: var(--text-muted); font-family: system-ui, sans-serif; margin-top: 1px; }
-.tc-time { font-size: 22px; font-family: system-ui, sans-serif; font-weight: 600; color: var(--navy); margin-top: 8px; }
-.tc-date { font-size: 11px; color: var(--text-muted); font-family: system-ui, sans-serif; margin-top: 2px; }
-.tc-offset { font-size: 10px; color: #aaa; font-family: system-ui, sans-serif; margin-top: 4px; }
-.day-badge { font-size: 10px; background: var(--blue); color: #fff; border-radius: 2px; padding: 1px 5px; position: absolute; top: 6px; right: 6px; }
-.tc-add { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-.tc-add select { flex: 1; min-width: 160px; font-family: system-ui, sans-serif; font-size: 13px; border: 1px solid var(--border); border-radius: var(--radius); padding: 5px 8px; background: var(--cream); }
-.tc-add button { font-family: system-ui, sans-serif; font-size: 12px; padding: 0 14px; height: 32px; background: var(--navy); color: #fff; border: none; border-radius: var(--radius); cursor: pointer; }
-
-/* AWARDS */
-.awards-list { padding-left: 156px; list-style: none; }
-.awards-list li {
-  font-family: system-ui, sans-serif; font-size: 13.5px;
-  color: var(--text-muted); padding: 0.45rem 0;
-  border-bottom: 1px solid var(--border);
-}
-.awards-list li:last-child { border-bottom: none; }
-
-/* REFERENCES */
-.refs-grid { padding-left: 156px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
-.ref-card {
-  border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 1rem 1.1rem; background: #fff;
-}
-.ref-name { font-size: 14px; font-weight: bold; font-family: 'Georgia', serif; margin-bottom: 2px; }
-.ref-role { font-family: system-ui, sans-serif; font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 6px; }
-.ref-email { font-family: system-ui, sans-serif; font-size: 12px; color: var(--blue); word-break: break-all; }
-
-/* FOOTER */
 footer {
-  background: var(--navy);
-  color: rgba(255,255,255,0.4);
-  font-family: system-ui, sans-serif;
-  font-size: 12px;
-  text-align: center;
-  padding: 1.75rem;
+  margin-top: 3rem; padding: 2rem 2.5rem; text-align: center;
+  font-family: system-ui, sans-serif; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border);
 }
 
 @media (max-width: 640px) {
-  nav { padding: 0.5rem 1.25rem; height: auto; min-height: 56px; flex-wrap: wrap; }
+  nav { height: auto; min-height: 56px; flex-wrap: wrap; padding: 0.5rem 1rem; }
   .nav-links { gap: 0.4rem 0.9rem; flex-wrap: wrap; }
-  .hero { padding: 3rem 1.25rem 2.5rem; }
-  .container { padding: 0 1.25rem; }
-  .about-text, .timeline, .skills-grid, .conf-list,
-  .awards-list, .refs-grid, .tool-wrapper { padding-left: 0; }
-  .timeline-item::before, .timeline-item::after { display: none; }
-  .section-title { width: auto; }
+  .hero { padding: 3rem 1rem 2.5rem; }
+  .container { padding: 0 1rem; }
 }
 </style>
 </head>
 <body>
 
 <nav>
-  <span class="nav-name">Byungmin Chun</span>
+  <a class="nav-name" href="index.html">Byungmin Chun</a>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#research">Experience</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#conferences">Conferences &amp; Talks</a></li>
-    <li><a href="#tool">Time Converter</a></li>
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="cv.html">CV</a></li>
     <li><a href="patterns.html">Animal Patterns</a></li>
     <li><a href="ciet.html">CIET</a></li>
-    <li><a href="surface-potential.html">Surface Potential</a></li>
-    <li><a href="proofs.html">Three Proofs</a></li>
     <li><a href="interfaces.html">Ions at Interfaces</a></li>
+    <li><a href="petrochemicals.html">Petrochemicals</a></li>
+    <li><a href="polya.html">Pólya</a></li>
   </ul>
 </nav>
 
-<div style="background: var(--navy);">
+<div class="hero-bg">
   <div class="hero">
     <span class="hero-label">Computational Electrochemist · Korea University</span>
     <h1>Byungmin Chun</h1>
@@ -376,7 +131,7 @@ footer {
     </p>
     <div class="hero-contacts">
       <a href="mailto:bmchun722@korea.ac.kr">bmchun722@korea.ac.kr</a>
-      <span style="color:rgba(255,255,255,0.3);">+82-10-5495-2195</span>
+      <a href="cv.html">Curriculum Vitae</a>
       <span style="color:rgba(255,255,255,0.3);">Seoul, South Korea</span>
     </div>
   </div>
@@ -384,316 +139,71 @@ footer {
 
 <div class="container">
 
-  <!-- ABOUT -->
   <section id="about">
     <div class="section-header">
       <span class="section-title">About</span>
       <div class="section-rule"></div>
     </div>
     <p class="about-text">
-      I am a master's student in the Stefan Ringe Group at Korea University, developing reliable computational tools for the kinetic analysis of CO₂ reduction that bridge atomistic simulations and continuum models. Going forward, I aim to connect electrochemical theory, from the electric double layer to electron transfer, with efficient kinetic modeling and real-world applications, from batteries to commercial electrochemical processes.
+      I am a master's student in the Stefan Ringe Group at Korea University. My work is computational tools for the kinetic analysis of CO₂ reduction that bridge atomistic simulations and continuum models.
+    </p>
+    <p class="about-text">
+      Simple local rules can create structure, from the spots on a leopard to the layer of ions at a charged electrode.
+      At an electrode, an electron and an ion often have to move together, and the CIET note asks where the barrier of that step comes from.
+      Beyond the lab, catalytic processes at industrial scale, both electrocatalytic and thermocatalytic, are just as interesting to me.
+      Crude oil to chemicals plants are now reshaping the petrochemical industry.
+      This raises a question: what would a new catalytic route need to compete?
+      Pólya's four steps shape how these questions are approached here: understand the unknown, look for a related problem, check each step, and look back.
+    </p>
+    <p class="about-text">
+      The notes below work these ideas out. Education, research experience, talks and awards are on the <a href="cv.html">CV page</a>.
     </p>
   </section>
 
-  <!-- EDUCATION -->
-  <section id="education">
+  <section id="notes">
     <div class="section-header">
-      <span class="section-title">Education</span>
+      <span class="section-title">Notes</span>
       <div class="section-rule"></div>
     </div>
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <div class="tl-date">Mar 2025 – Present</div>
-        <div class="tl-title">Master of Science in Chemistry</div>
-        <div class="tl-org">Korea University, Seoul</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="tl-date">Mar 2021 – Feb 2025</div>
-        <div class="tl-title">Bachelor of Science in Chemistry</div>
-        <div class="tl-org">Korea University, Seoul, GPA 4.04/4.5</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="tl-date">Mar 2019 – Feb 2021</div>
-        <div class="tl-title">Undergraduate Studies in Chemical Engineering</div>
-        <div class="tl-org">University of Seoul, Seoul, transferred to Korea University</div>
-      </div>
-
+    <div class="cards">
+      <a class="card" href="patterns.html">
+        <svg viewBox="0 0 260 110" class="thumb" aria-hidden="true"><rect width="260" height="110" fill="#ECEAE5"/><ellipse cx="20" cy="22" rx="5.7" ry="5.4" fill="none" stroke="#0D1B2A" stroke-width="3.2"/><ellipse cx="48" cy="40" rx="6.1" ry="5.5" fill="none" stroke="#0D1B2A" stroke-width="3.2"/><ellipse cx="26" cy="66" rx="6.9" ry="4.2" fill="none" stroke="#0D1B2A" stroke-width="3.2"/><ellipse cx="60" cy="84" rx="5.0" ry="6.1" fill="none" stroke="#0D1B2A" stroke-width="3.2"/><ellipse cx="84" cy="24" rx="5.8" ry="4.6" fill="none" stroke="#0D1B2A" stroke-width="3.2"/><ellipse cx="92" cy="58" rx="8.0" ry="5.2" fill="none" stroke="#0D1B2A" stroke-width="3.2"/><ellipse cx="36" cy="96" rx="7.5" ry="5.2" fill="none" stroke="#0D1B2A" stroke-width="3.2"/><path d="M130,0 C142,28 120,56 136,120" fill="none" stroke="#0D1B2A" stroke-width="7" stroke-linecap="round"/><path d="M152,0 C164,28 142,56 158,120" fill="none" stroke="#0D1B2A" stroke-width="7" stroke-linecap="round"/><path d="M174,0 C186,28 164,56 180,120" fill="none" stroke="#0D1B2A" stroke-width="7" stroke-linecap="round"/><path d="M196,0 C208,28 186,56 202,120" fill="none" stroke="#0D1B2A" stroke-width="7" stroke-linecap="round"/><path d="M218,0 C230,28 208,56 224,120" fill="none" stroke="#0D1B2A" stroke-width="7" stroke-linecap="round"/><path d="M240,0 C252,28 230,56 246,120" fill="none" stroke="#0D1B2A" stroke-width="7" stroke-linecap="round"/></svg>
+        <span class="card-title">Animal Patterns</span>
+        <span class="card-desc">How the leopard gets its spots: a reaction diffusion simulator after Murray's model and Philip Ball's <em>Shapes</em>. Move the sliders to turn a zebra into a leopard.</span>
+        <span class="card-go">Open →</span>
+      </a>
+      <a class="card" href="ciet.html">
+        <svg viewBox="0 0 260 110" class="thumb" aria-hidden="true"><rect width="260" height="110" fill="#F2F5F8"/><polyline points="10,39.4 14,44.6 18,49.6 22,54.3 26,58.7 30,62.8 34,66.6 38,70.1 42,73.4 46,76.3 50,79.0 54,81.4 58,83.4 62,85.2 66,86.8 70,88.0 74,88.9 78,89.6 82,89.9 86,90.0 90,89.8 94,89.3 98,88.5 102,87.4 106,86.0 110,84.4 114,82.4 118,80.2 122,77.7 126,74.9 130,71.8 134,68.4 138,64.7 142,60.8 146,56.5 150,52.0 154,47.2 158,42.0 162,36.6 166,31.0 170,25.0 174,18.7 178,12.2" fill="none" stroke="#1A2E42" stroke-width="2.2"/><polyline points="86,8.7 90,15.0 94,21.0 98,26.6 102,32.0 106,37.2 110,42.0 114,46.5 118,50.8 122,54.7 126,58.4 130,61.8 134,64.9 138,67.7 142,70.2 146,72.4 150,74.4 154,76.0 158,77.4 162,78.5 166,79.3 170,79.8 174,80.0 178,79.9 182,79.6 186,78.9 190,78.0 194,76.8 198,75.2 202,73.4 206,71.4 210,69.0 214,66.3 218,63.4 222,60.1 226,56.6 230,52.8 234,48.7 238,44.3 242,39.6 246,34.6 250,29.4" fill="none" stroke="#4A7FA5" stroke-width="2.2"/><circle cx="136.2" cy="66.4" r="4.5" fill="#B5523B"/><text x="85" y="104" text-anchor="middle" font-family="system-ui" font-size="10" fill="#5A6472">reactant</text><text x="175" y="104" text-anchor="middle" font-family="system-ui" font-size="10" fill="#5A6472">product</text></svg>
+        <span class="card-title">Coupled Ion-Electron Transfer</span>
+        <span class="card-desc">Where does the barrier come from? Two free energy surfaces show how the transition state moves between a solvent controlled and an ion controlled picture.</span>
+        <span class="card-go">Open →</span>
+      </a>
+      <a class="card" href="interfaces.html">
+        <svg viewBox="0 0 260 110" class="thumb" aria-hidden="true"><rect width="260" height="110" fill="#F2F5F8"/><rect x="0" y="0" width="30" height="110" fill="#1A2E42"/><text x="17" y="22" font-family="system-ui" font-size="13" fill="#fff">&#8722;</text><text x="17" y="48" font-family="system-ui" font-size="13" fill="#fff">&#8722;</text><text x="17" y="74" font-family="system-ui" font-size="13" fill="#fff">&#8722;</text><text x="17" y="100" font-family="system-ui" font-size="13" fill="#fff">&#8722;</text><circle cx="38" cy="18" r="5" fill="#4A7FA5"/><circle cx="38" cy="44" r="5" fill="#4A7FA5"/><circle cx="38" cy="70" r="5" fill="#4A7FA5"/><circle cx="38" cy="96" r="5" fill="#4A7FA5"/><circle cx="200" cy="55" r="40" fill="#E1ECF4" stroke="#4A7FA5" stroke-dasharray="4 3"/><circle cx="208" cy="34" r="3" fill="#1A2E42" opacity="0.8"/><circle cx="208" cy="77" r="3" fill="#1A2E42" opacity="0.8"/><circle cx="201" cy="69" r="3" fill="#1A2E42" opacity="0.8"/><circle cx="210" cy="29" r="3" fill="#1A2E42" opacity="0.8"/><circle cx="215" cy="60" r="3" fill="#1A2E42" opacity="0.8"/><circle cx="188" cy="27" r="3" fill="#1A2E42" opacity="0.8"/><circle cx="200" cy="55" r="7" fill="#B5523B"/><text x="196" y="59" font-family="system-ui" font-size="11" fill="#fff">+</text><path d="M55,55 C95,30 125,80 158,55" fill="none" stroke="#5A6472" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+        <span class="card-title">Ions at Interfaces</span>
+        <span class="card-desc">When mean field electrostatics holds, why a growing electrode roughens, and how competing forces set a size, from an electrode to a micelle.</span>
+        <span class="card-go">Open →</span>
+      </a>
+      <a class="card" href="petrochemicals.html">
+        <svg viewBox="0 0 260 110" class="thumb" aria-hidden="true"><rect width="260" height="110" fill="#F2F5F8"/><line x1="25" y1="70" x2="245" y2="70" stroke="#5A6472" stroke-width="1"/><text x="250" y="16" text-anchor="end" font-family="system-ui" font-size="10" fill="#5A6472">operating margin, 10 firms</text><rect x="40" y="17.5" width="40" height="52.5" fill="#4A7FA5"/><text x="60" y="13.5" text-anchor="middle" font-family="system-ui" font-size="11" fill="#1A1A1A">+12.5%</text><text x="60" y="104" text-anchor="middle" font-family="system-ui" font-size="10" fill="#5A6472">2021</text><rect x="110" y="70.0" width="40" height="3.8" fill="#B5523B"/><text x="130" y="85.8" text-anchor="middle" font-family="system-ui" font-size="11" fill="#1A1A1A">-0.9%</text><text x="130" y="104" text-anchor="middle" font-family="system-ui" font-size="10" fill="#5A6472">2023</text><rect x="180" y="70.0" width="40" height="7.6" fill="#B5523B"/><text x="200" y="89.6" text-anchor="middle" font-family="system-ui" font-size="11" fill="#1A1A1A">-1.8%</text><text x="200" y="104" text-anchor="middle" font-family="system-ui" font-size="10" fill="#5A6472">2024</text></svg>
+        <span class="card-title">Korean Petrochemicals</span>
+        <span class="card-desc">Why naphtha cracking made Korea the world's fourth largest ethylene producer, why COTC plants in China and the Middle East now undercut it, and why no clear way out has appeared yet.</span>
+        <span class="card-go">Open →</span>
+      </a>
+      <a class="card" href="polya.html">
+        <svg viewBox="0 0 260 110" class="thumb" aria-hidden="true"><rect width="260" height="110" fill="#F2F5F8"/><defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5A6472"/></marker></defs><path d="M229,36 C200,6 70,6 40,36" fill="none" stroke="#4A7FA5" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#pa)"/><circle cx="40" cy="55" r="17" fill="#0D1B2A"/><text x="40" y="60" text-anchor="middle" font-family="Georgia" font-size="15" fill="#fff">1</text><text x="40" y="88" text-anchor="middle" font-family="system-ui" font-size="10" fill="#5A6472">Understand</text><circle cx="103" cy="55" r="17" fill="#0D1B2A"/><text x="103" y="60" text-anchor="middle" font-family="Georgia" font-size="15" fill="#fff">2</text><text x="103" y="88" text-anchor="middle" font-family="system-ui" font-size="10" fill="#5A6472">Plan</text><circle cx="166" cy="55" r="17" fill="#0D1B2A"/><text x="166" y="60" text-anchor="middle" font-family="Georgia" font-size="15" fill="#fff">3</text><text x="166" y="88" text-anchor="middle" font-family="system-ui" font-size="10" fill="#5A6472">Carry out</text><circle cx="229" cy="55" r="17" fill="#4A7FA5"/><text x="229" y="60" text-anchor="middle" font-family="Georgia" font-size="15" fill="#fff">4</text><text x="229" y="88" text-anchor="middle" font-family="system-ui" font-size="10" fill="#5A6472">Look back</text><line x1="59" y1="55" x2="81" y2="55" stroke="#5A6472" stroke-width="1.5" marker-end="url(#pa)"/><line x1="122" y1="55" x2="144" y2="55" stroke="#5A6472" stroke-width="1.5" marker-end="url(#pa)"/><line x1="185" y1="55" x2="207" y2="55" stroke="#5A6472" stroke-width="1.5" marker-end="url(#pa)"/></svg>
+        <span class="card-title">Pólya's Heuristics</span>
+        <span class="card-desc">The two page list from the front of <em>How to Solve It</em>: understand the problem, devise a plan, carry it out, look back.</span>
+        <span class="card-go">Open →</span>
+      </a>
     </div>
   </section>
 
-  <!-- RESEARCH EXPERIENCE -->
-  <section id="research">
-    <div class="section-header">
-      <span class="section-title">Experience</span>
-      <div class="section-rule"></div>
-    </div>
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <div class="tl-date">Jul 2026 – Sep 2026</div>
-        <div class="tl-title">NRF Summer Institute Programme 2026 (administered by DAAD)</div>
-        <div class="tl-org">WIAS &amp; MPI-FHI, Berlin</div>
-        <div class="tl-desc">
-          <ul>
-            <li>Developed kinetic analysis tools in Julia at Weierstrass Institute for Applied Analysis and Stochastics (WIAS), under the supervision of <a href="https://www.wias-berlin.de/people/fuhrmann/" target="_blank" rel="noopener">Dr. Jürgen Fuhrmann</a></li>
-            <li>Studied sensitivity analysis methods for CO₂RR kinetic models at Fritz Haber Institute of the Max Planck Society (MPI-FHI), under the supervision of <a href="https://www.fhi.mpg.de/725772/matera_group" target="_blank" rel="noopener">Dr. Sebastian Matera</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="tl-date">Mar 2025 – Present</div>
-        <div class="tl-title">Master's Student Researcher</div>
-        <div class="tl-org"><a href="https://ringelab.com/" target="_blank" rel="noopener">Stefan Ringe Group</a>, Korea University</div>
-        <div class="tl-desc">
-          <ul>
-            <li>Developing CO₂RR multiscale models using surrogate models to estimate modeling error</li>
-            <li>Exploring adequate CO₂RR mechanisms on copper surfaces</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="tl-date">Mar 2024 – Jan 2025</div>
-        <div class="tl-title">Undergraduate Student Researcher</div>
-        <div class="tl-org"><a href="https://ringelab.com/" target="_blank" rel="noopener">Stefan Ringe Group</a>, Korea University</div>
-        <div class="tl-desc">
-          <ul>
-            <li>Developed a global optimization framework for CO₂RR multiscale models to extract kinetic parameters</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="tl-date">Mar 2022 – Sep 2023</div>
-        <div class="tl-title">Military Service, CBR Operations Soldier</div>
-        <div class="tl-org">Republic of Korea Army, 53rd Infantry Division</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="tl-date">Oct 2021 – Feb 2022</div>
-        <div class="tl-title">Undergraduate Student Researcher</div>
-        <div class="tl-org">Kwangyeol Lee Group, Korea University</div>
-        <div class="tl-desc">
-          <ul>
-            <li>Synthesized trimetallic nano-electrocatalysts for oxygen reduction reaction (ORR) in fuel cells</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="section-header">
-      <span class="section-title">Skills</span>
-      <div class="section-rule"></div>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <div class="skill-card-label">Programming</div>
-        <div class="skill-card-items">Julia (one of the contributors to <a href="https://github.com/ElCatFVM/CatmapInterface.jl" target="_blank" rel="noopener">CatmapInterface.jl</a>) · Python · C (basic)</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-label">Applied Mathematics</div>
-        <div class="skill-card-items">Numerical analysis</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-label">Optimization &amp; Data Analysis</div>
-        <div class="skill-card-items">Bayesian optimization · Gaussian process regression · Sensitivity analysis</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-label">Computational Chemistry</div>
-        <div class="skill-card-items">DFT calculations (VASPsol) · Microkinetic modeling (MKM)</div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-label">Laboratory</div>
-        <div class="skill-card-items">Nanoparticle synthesis · Electrochemical analysis</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONFERENCES -->
-  <section id="conferences">
-    <div class="section-header">
-      <span class="section-title">Conferences &amp; Talks</span>
-      <div class="section-rule"></div>
-    </div>
-    <ul class="conf-list">
-      <li>
-        <span class="conf-tag">Poster</span>
-        <span>2025 IPAM Workshop II: Bridging Scales from Atomistic to Continuum in Electrochemical Systems, UCLA, USA (Oct 2025)</span>
-      </li>
-      <li>
-        <span class="conf-tag">Poster</span>
-        <span>2025 KCS General Meeting, Changwon, South Korea (Oct 2025)</span>
-      </li>
-      <li>
-        <span class="conf-tag">Poster</span>
-        <span>2026 JuliaCon, Mainz, Germany, "<a href="assets/juliacon2026_poster.webp" target="_blank" rel="noopener">Towards Reliable Electrocatalytic Kinetics: Robust Sensitivity Analysis of Stiff System in Julia</a>" (Aug 2026)</span>
-      </li>
-      <li>
-        <span class="conf-tag oral">Oral</span>
-        <span>2026 Fritz Haber Institute of the Max Planck Society (MPI-FHI), Berlin, "Towards Reliable Electrocatalytic Kinetics via Bayesian Optimization and Sensitivity" (Aug 2026)</span>
-      </li>
-      <li>
-        <span class="conf-tag oral">Oral</span>
-        <span>2026 Weierstrass Institute for Applied Analysis and Stochastics (WIAS), Berlin, "<a href="https://www.wias-berlin.de/seminars/nummath/index.jsp?lang=1" target="_blank" rel="noopener">Towards Reliable Electrocatalytic Kinetics: Robust Sensitivity Analysis of Stiff System</a>" (Sep 2026)</span>
-      </li>
-    </ul>
-  </section>
-
-  <!-- AWARDS -->
-  <section id="awards">
-    <div class="section-header">
-      <span class="section-title">Awards</span>
-      <div class="section-rule"></div>
-    </div>
-    <ul class="awards-list">
-      <li>Semester High Honors, 2nd Semester 2023, Korea University</li>
-      <li>Semester High Honors, 1st Semester 2024, Korea University</li>
-      <li>Semester High Honors, 2nd Semester 2024, Korea University</li>
-    </ul>
-  </section>
-
-  <!-- WORLD TIME CONVERTER TOOL -->
-  <section id="tool">
-    <div class="section-header">
-      <span class="section-title">Time Converter</span>
-      <div class="section-rule"></div>
-    </div>
-    <div class="tool-wrapper">
-      <div class="tool-box">
-        <p class="tool-intro">Collaborating across Berlin, Seoul, and beyond: a quick time zone reference.</p>
-        <div class="tc-controls">
-          <select id="srcCity"></select>
-          <input type="time" id="srcTime" />
-          <input type="date" id="srcDate" />
-          <button class="tc-now-btn" onclick="tcSetNow()">Now</button>
-        </div>
-        <div class="tc-grid" id="tcGrid"></div>
-        <div class="tc-add">
-          <select id="tcAddSel"></select>
-          <button onclick="tcAdd()">+ Add city</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-
-</div><!-- /container -->
+</div>
 
 <footer>
   &copy; 2026 Byungmin Chun &nbsp;·&nbsp; Korea University, Seoul
 </footer>
 
-<script>
-const CITIES=[
-  {id:'Asia/Seoul',city:'Seoul',country:'Korea',flag:'🇰🇷'},
-  {id:'Europe/Berlin',city:'Berlin',country:'Germany',flag:'🇩🇪'},
-  {id:'America/New_York',city:'New York',country:'USA',flag:'🇺🇸'},
-  {id:'Europe/London',city:'London',country:'UK',flag:'🇬🇧'},
-  {id:'Asia/Tokyo',city:'Tokyo',country:'Japan',flag:'🇯🇵'},
-  {id:'Asia/Shanghai',city:'Shanghai',country:'China',flag:'🇨🇳'},
-  {id:'Asia/Singapore',city:'Singapore',country:'SG',flag:'🇸🇬'},
-  {id:'America/Los_Angeles',city:'Los Angeles',country:'USA',flag:'🇺🇸'},
-  {id:'Australia/Sydney',city:'Sydney',country:'Australia',flag:'🇦🇺'},
-  {id:'Asia/Dubai',city:'Dubai',country:'UAE',flag:'🇦🇪'},
-  {id:'Europe/Paris',city:'Paris',country:'France',flag:'🇫🇷'},
-  {id:'America/Chicago',city:'Chicago',country:'USA',flag:'🇺🇸'},
-];
-const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-let tcSrcId='Asia/Seoul';
-let tcMs=Date.now();
-let tcDisplayed=['Asia/Seoul','Europe/Berlin','America/New_York','Europe/London'];
-
-function tcConvert(ms,tz){return new Date(new Date(ms).toLocaleString('en-US',{timeZone:tz}));}
-function tcFmt(d){return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');}
-function tcFmtDate(d){return DAYS[d.getDay()]+', '+MONTHS[d.getMonth()]+' '+d.getDate();}
-function tcOffset(tz){
-  const u=new Date(new Date(tcMs).toLocaleString('en-US',{timeZone:'UTC'}));
-  const t=new Date(new Date(tcMs).toLocaleString('en-US',{timeZone:tz}));
-  const d=(t-u)/60000;
-  const s=d>=0?'+':'-';const a=Math.abs(d);const h=Math.floor(a/60);const m=a%60;
-  return 'UTC'+s+h+(m?':'+String(m).padStart(2,'0'):'');
-}
-function tcDayDiff(a,b){
-  const ad=new Date(a.getFullYear(),a.getMonth(),a.getDate());
-  const bd=new Date(b.getFullYear(),b.getMonth(),b.getDate());
-  return Math.round((bd-ad)/86400000);
-}
-function tcRender(){
-  const src=tcConvert(tcMs,tcSrcId);
-  const grid=document.getElementById('tcGrid');
-  grid.innerHTML='';
-  tcDisplayed.forEach(tz=>{
-    const c=CITIES.find(x=>x.id===tz);if(!c)return;
-    const d=tcConvert(tcMs,tz);
-    const diff=tcDayDiff(src,d);
-    const isSrc=tz===tcSrcId;
-    const card=document.createElement('div');
-    card.className='tc-card'+(isSrc?' source-card':'');
-    const badge=diff!==0?`<span class="day-badge">${diff>0?'+'+diff:diff}d</span>`:'';
-    card.innerHTML=`
-      ${!isSrc?`<button class="rm-btn" onclick="tcRemove('${tz}')" title="Remove">✕</button>`:''}
-      ${!isSrc?badge:''}
-      <div class="tc-city">${c.flag} ${c.city}</div>
-      <div class="tc-country">${c.country}</div>
-      <div class="tc-time">${tcFmt(d)}</div>
-      <div class="tc-date">${tcFmtDate(d)}</div>
-      <div class="tc-offset">${tcOffset(tz)}</div>
-    `;
-    grid.appendChild(card);
-  });
-  const sel=document.getElementById('tcAddSel');
-  const prev=sel.value;
-  sel.innerHTML='';
-  CITIES.forEach(c=>{
-    const o=document.createElement('option');
-    o.value=c.id;o.textContent=c.flag+' '+c.city;
-    if(tcDisplayed.includes(c.id))o.disabled=true;
-    sel.appendChild(o);
-  });
-  try{sel.value=prev;}catch(e){}
-}
-function tcSetNow(){
-  tcMs=Date.now();
-  const d=tcConvert(tcMs,tcSrcId);
-  document.getElementById('srcTime').value=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
-  document.getElementById('srcDate').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  tcRender();
-}
-function tcParseMs(){
-  const t=document.getElementById('srcTime').value;
-  const dt=document.getElementById('srcDate').value;
-  if(!t||!dt)return;
-  const iso=dt+'T'+t+':00';
-  const raw=new Date(iso+'Z');
-  const local=new Date(new Date(iso+'Z').toLocaleString('en-US',{timeZone:tcSrcId}));
-  tcMs=raw.getTime()-(local.getTime()-raw.getTime());
-  tcRender();
-}
-function tcAdd(){
-  const id=document.getElementById('tcAddSel').value;
-  if(!id||tcDisplayed.includes(id))return;
-  tcDisplayed.push(id);tcRender();
-}
-function tcRemove(tz){tcDisplayed=tcDisplayed.filter(d=>d!==tz);tcRender();}
-
-// init source select
-const srcSel=document.getElementById('srcCity');
-CITIES.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.flag+' '+c.city;srcSel.appendChild(o);});
-srcSel.value=tcSrcId;
-srcSel.addEventListener('change',function(){tcSrcId=this.value;if(!tcDisplayed.includes(tcSrcId))tcDisplayed.unshift(tcSrcId);tcSetNow();});
-document.getElementById('srcTime').addEventListener('change',tcParseMs);
-document.getElementById('srcDate').addEventListener('change',tcParseMs);
-tcSetNow();
-</script>
 </body>
 </html>

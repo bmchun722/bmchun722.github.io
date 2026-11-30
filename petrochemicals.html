@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Korean Petrochemicals | Byungmin Chun</title>
+<style>
+:root {
+  --navy: #0D1B2A;
+  --navy-mid: #1A2E42;
+  --blue: #4A7FA5;
+  --blue-light: #7AAFC8;
+  --cream: #F8F7F4;
+  --text: #1A1A1A;
+  --text-muted: #5A6472;
+  --border: #D8DCE2;
+  --red: #B5523B;
+  --radius: 4px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.7;
+}
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 56px;
+}
+.nav-name { color: #fff; font-size: 15px; letter-spacing: 0.02em; text-decoration: none; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.65); text-decoration: none;
+  font-family: system-ui, sans-serif; font-size: 13px; letter-spacing: 0.04em; transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+
+.hero-bg { background: var(--navy); }
+.hero { color: #fff; padding: 3.5rem 2.5rem 3rem; max-width: 900px; margin: 0 auto; }
+.hero-label {
+  font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: 0.12em;
+  color: var(--blue-light); margin-bottom: 1rem; display: block;
+}
+.hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: normal; line-height: 1.2; margin-bottom: 1rem; }
+.hero p { font-family: system-ui, sans-serif; font-size: 15px; color: rgba(255,255,255,0.65); max-width: 680px; }
+
+.container { max-width: 900px; margin: 0 auto; padding: 0 2.5rem; }
+section { padding: 3rem 0 1rem; }
+.section-header { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem; }
+.section-title {
+  font-family: system-ui, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--blue); white-space: nowrap;
+}
+.section-rule { flex: 1; height: 1px; background: var(--border); }
+h2 { font-size: 22px; font-weight: normal; margin-bottom: 1rem; }
+p { margin-bottom: 1rem; }
+ul.points { padding-left: 1.2rem; margin-bottom: 1rem; }
+ul.points li { margin-bottom: 0.55rem; }
+.src { font-family: system-ui, sans-serif; font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
+.muted { color: var(--text-muted); }
+.small { font-family: system-ui, sans-serif; font-size: 13px; }
+
+/* STAT TILES */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.8rem; margin-bottom: 1.5rem; }
+.tile { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem; }
+.tile-label { font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.tile-value { font-family: system-ui, sans-serif; font-size: 22px; font-weight: 600; color: var(--navy); margin: 0.15rem 0; font-variant-numeric: tabular-nums; }
+.tile-value .down { color: var(--red); }
+.tile-note { font-family: system-ui, sans-serif; font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+
+/* TIMELINE TABLE */
+.table-wrap { overflow-x: auto; margin-bottom: 1rem; }
+table { border-collapse: collapse; width: 100%; font-family: system-ui, sans-serif; font-size: 13.5px; background: #fff; }
+th, td { border-bottom: 1px solid var(--border); padding: 0.55rem 0.7rem; text-align: left; vertical-align: top; }
+th { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; background: var(--cream); }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* FIGURE */
+.figure { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; margin-bottom: 1rem; }
+.figure svg { width: 100%; height: auto; display: block; }
+.caption { font-family: system-ui, sans-serif; font-size: 12.5px; color: var(--text-muted); margin-top: 0.5rem; }
+
+/* WAYS OUT */
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+.way { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; }
+.way h3 { font-size: 16px; font-weight: normal; margin-bottom: 0.4rem; }
+.way .plan { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 0.4rem; }
+.way .catch { font-family: system-ui, sans-serif; font-size: 13px; color: var(--red); }
+
+ol.refs { padding-left: 1.25rem; font-size: 14px; }
+ol.refs li { margin-bottom: 0.4rem; }
+
+footer {
+  margin-top: 3rem; padding: 2rem 2.5rem; text-align: center;
+  font-family: system-ui, sans-serif; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+  nav { height: auto; min-height: 56px; flex-wrap: wrap; padding: 0.5rem 1rem; }
+  .nav-links { gap: 0.4rem 0.9rem; flex-wrap: wrap; }
+  .hero { padding: 2.5rem 1rem 2rem; }
+  .container { padding: 0 1rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="index.html">Byungmin Chun</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="cv.html">CV</a></li>
+    <li><a href="patterns.html">Animal Patterns</a></li>
+    <li><a href="ciet.html">CIET</a></li>
+    <li><a href="interfaces.html">Ions at Interfaces</a></li>
+    <li><a href="petrochemicals.html" class="active">Petrochemicals</a></li>
+    <li><a href="polya.html">Pólya</a></li>
+  </ul>
+</nav>
+
+<div class="hero-bg">
+  <div class="hero">
+    <span class="hero-label">Industry Note · Naphtha Cracking · Crude Oil to Chemicals (COTC)</span>
+    <h1>Korean Petrochemicals: Why It Rose, Why It Stalls</h1>
+    <p>
+      A short reading of two Samil PwC reports (December 2024 and May 2025).
+      Korea built the world's fourth largest ethylene capacity on naphtha crackers and Chinese demand.
+      Today China makes most of what it once bought, and new plants in China and the Middle East turn crude oil
+      directly into chemicals at a lower cost. The reports list several responses, but none of them is a clear way out yet.
+    </p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 1. RISE -->
+  <section>
+    <div class="section-header">
+      <span class="section-title">1 · Why it did well</span>
+      <div class="section-rule"></div>
+    </div>
+    <h2>Scale, a flexible cracker, and a neighbor that kept growing</h2>
+    <ul class="points">
+      <li><b>Built by the state, then scaled by companies.</b> The industry started under government plans in the 1970s (Ulsan, then Yeosu) and became private led from the 1990s. About 50 companies are now vertically integrated in the Ulsan, Yeosu and Daesan complexes, with 12.8 million tonnes of ethylene per year, fourth in the world. <span class="src">[1, pp. 5–6]</span></li>
+      <li><b>Concentration gave scale.</b> In 1992 the top three Korean producers held 50% of national ethylene output, against 40% in Japan, whose small plants were spread over many sites. <span class="src">[1, p. 20]</span></li>
+      <li><b>China grew next door, and Japan stepped aside.</b> From the 1990s Japan moved from commodity products to fine chemicals and did not add commodity capacity. Korean firms took the growth in Chinese demand, helped by short shipping distance. <span class="src">[1, p. 6]</span></li>
+      <li><b>China was not yet self sufficient.</b> In the 2000s the Middle East and the US built large ethane crackers, but China still made less than 60% of its own ethylene, so Korean exports to China kept rising. <span class="src">[1, p. 7]</span></li>
+      <li><b>A naphtha cracker (NCC) makes many products at once.</b> Besides ethylene it yields propylene, butadiene and aromatics (BTX). In good years this product mix brings high margins. <span class="src">[1, p. 15]</span> The ten major firms reached a combined operating margin of 12.5% in 2021. <span class="src">[1, p. 8]</span></li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Period</th><th>Stage</th><th>Ethylene capacity (firms)</th><th>Trade balance</th></tr></thead>
+        <tbody>
+          <tr><td>1970s</td><td>Government led start, Ulsan complex</td><td class="num">0.12 Mt in 1978 (1)</td><td>Net importer</td></tr>
+          <tr><td>1980s</td><td>Growth, Yeosu complex</td><td class="num">0.51 Mt in 1988 (2)</td><td>Importer to balanced</td></tr>
+          <tr><td>1990s</td><td>Leap, Daesan complex, large expansion</td><td class="num">4.92 Mt in 1997 (8)</td><td>Balanced to net exporter</td></tr>
+          <tr><td>Late 1990s to early 2000s</td><td>Restructuring, mergers; private led from here</td><td class="num">5.72 Mt in 2003 (7)</td><td>Net exporter</td></tr>
+          <tr><td>2000s onward</td><td>Scale, overseas investment</td><td class="num">12.8 Mt in 2022 (9)</td><td>Growing net exports</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Source: [1, p. 6, chart 3], based on the Korea Chemical Industry Association.</p>
+  </section>
+
+  <!-- 2. NOW -->
+  <section>
+    <div class="section-header">
+      <span class="section-title">2 · Where it stands</span>
+      <div class="section-rule"></div>
+    </div>
+    <h2>Squeezed between Chinese volume and COTC cost</h2>
+
+    <div class="tiles">
+      <div class="tile">
+        <div class="tile-label">Operating margin, 10 firms</div>
+        <div class="tile-value">12.5% → <span class="down">−1.8%</span></div>
+        <div class="tile-note">2021 to 2024; losses since 2023 [1, p. 8]</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">NCC utilization</div>
+        <div class="tile-value">86% → <span class="down">77%</span></div>
+        <div class="tile-note">Major crackers, 2021 to 2024 [1, p. 8]</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Ethylene spread</div>
+        <div class="tile-value"><span class="down">~$210/t</span></div>
+        <div class="tile-note">4Q 2024; break even is about $300/t, under it since 2022 [1, p. 7]</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">China ethylene capacity</div>
+        <div class="tile-value">46 → 72 Mt</div>
+        <div class="tile-note">2022 (world #1) to 2027 forecast [1, p. 10]</div>
+      </div>
+    </div>
+
+    <p><b>China now makes what it used to buy.</b>
+      China was the largest market, 47.5% of Korean petrochemical export volume in 2018 and still 40.5% in 2024. <span class="src">[1, p. 10]</span>
+      Its new capacity is built as large integrated complexes, from refinery to downstream, mostly around naphtha crackers. <span class="src">[1, p. 13]</span>
+      This matters because a cracker makes the whole product slate. In the past, when China became self sufficient in one product, Korean firms shifted to another product or to its feedstock. That response no longer works when every product is made locally. <span class="src">[1, p. 13]</span>
+      The terephthalic acid (TPA) case shows the pattern: Korean TPA exports to China disappeared, then the exports of its feedstock PX also fell once China made it. <span class="src">[2, p. 7]</span>
+      One pessimistic outlook puts exports to China in 2030 at 6 million tonnes, 38% of the 2024 level. <span class="src">[1, p. 11]</span></p>
+
+    <p><b>COTC skips the naphtha step.</b>
+      A Korean NCC buys naphtha from a refinery and cracks it into base chemicals.
+      A crude oil to chemicals (COTC) plant integrates refining and cracking, so base chemicals come straight from crude. This cuts cost, raises the share of crude turned into chemicals, and lets the plant shift between fuels and chemicals with the market. <span class="src">[1, p. 16]</span>
+      ExxonMobil ran the first commercial unit in 2014. Since 2019 China leads, with Hengli, ZPC and Shenghong converting 42% to 60% of crude into chemicals. <span class="src">[1, p. 16]</span>
+      Middle East producers are building COTC complexes too. Ethylene made in the Middle East has an estimated break even below $100/t, about one third of Korea's. <span class="src">[1, p. 17]</span></p>
+
+    <div class="figure">
+      <svg viewBox="0 0 820 250" role="img" aria-label="Naphtha cracking route compared with crude oil to chemicals route">
+        <style>
+          .bx { fill: #fff; stroke: #4A7FA5; stroke-width: 1.4; rx: 4; }
+          .bx2 { fill: #EEF5FB; stroke: #0D1B2A; stroke-width: 1.4; rx: 4; }
+          .t { font: 13px system-ui, sans-serif; fill: #1A1A1A; text-anchor: middle; }
+          .ts { font: 11px system-ui, sans-serif; fill: #5A6472; text-anchor: middle; }
+          .h { font: 12px system-ui, sans-serif; fill: #4A7FA5; letter-spacing: 0.08em; }
+          .ar { stroke: #5A6472; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+        </style>
+        <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5A6472"/></marker></defs>
+
+        <text class="h" x="10" y="22">KOREA: NAPHTHA CRACKER (NCC)</text>
+        <rect class="bx" x="10" y="35" width="120" height="50"/><text class="t" x="70" y="65">Crude oil</text>
+        <rect class="bx" x="175" y="35" width="130" height="50"/><text class="t" x="240" y="58">Refinery</text><text class="ts" x="240" y="74">(often another firm)</text>
+        <rect class="bx" x="350" y="35" width="120" height="50"/><text class="t" x="410" y="58">Naphtha</text><text class="ts" x="410" y="74">bought, priced with oil</text>
+        <rect class="bx" x="515" y="35" width="120" height="50"/><text class="t" x="575" y="65">Steam cracker</text>
+        <rect class="bx" x="680" y="35" width="130" height="50"/><text class="t" x="745" y="58">Ethylene, propylene,</text><text class="ts" x="745" y="74">butadiene, BTX</text>
+        <path class="ar" d="M130,60 H172"/><path class="ar" d="M305,60 H347"/><path class="ar" d="M470,60 H512"/><path class="ar" d="M635,60 H677"/>
+
+        <text class="h" x="10" y="148">CHINA, MIDDLE EAST: CRUDE OIL TO CHEMICALS (COTC)</text>
+        <rect class="bx" x="10" y="160" width="120" height="50"/><text class="t" x="70" y="190">Crude oil</text>
+        <rect class="bx2" x="175" y="160" width="460" height="50"/><text class="t" x="405" y="183">One integrated refinery and cracker complex</text><text class="ts" x="405" y="199">no naphtha sold in between · 42–60% of crude to chemicals (China)</text>
+        <rect class="bx" x="680" y="160" width="130" height="50"/><text class="t" x="745" y="183">Same base</text><text class="ts" x="745" y="199">chemicals, lower cost</text>
+        <path class="ar" d="M130,185 H172"/><path class="ar" d="M635,185 H677"/>
+        <text class="ts" x="405" y="238">Middle East ethylene break even: below $100/t, about one third of Korea's [1, p. 17]</text>
+      </svg>
+      <div class="caption">Schematic after [1, pp. 16–17, 35–37]. Simplified: real plants differ in feed and units.</div>
+    </div>
+
+    <p><b>The cost gap is built into the feedstock.</b>
+      At $100 per barrel, ethylene from an NCC costs about $800/t more than from a natural gas (ethane) cracker. In a downturn the NCC struggles to pass its naphtha cost on to product prices, while ethane based producers in North America and the Middle East kept positive margins. <span class="src">[1, p. 15]</span>
+      Since 2022, discounted Russian crude has also flowed to China and India, adding to the relative cost burden of Korean crackers. <span class="src">[1, p. 16]</span></p>
+  </section>
+
+  <!-- 3. NO CLEAR WAY OUT -->
+  <section>
+    <div class="section-header">
+      <span class="section-title">3 · No clear way out</span>
+      <div class="section-rule"></div>
+    </div>
+    <h2>Every proposed response has a catch</h2>
+    <p>The December 2024 report sums it up: Korea is the fourth largest producer by capacity, but today it has no clear strength in resources, technology, demand or capital. It imports all its oil, its 50 years of production stayed mostly in commodity products, and its past growth rested on state support and China's growth. <span class="src">[2, p. 4]</span> The reports propose the responses below.</p>
+
+    <div class="ways">
+      <div class="way">
+        <h3>Restructure and merge crackers</h3>
+        <div class="plan">Consolidate overlapping NCCs in Ulsan, Yeosu and Daesan, as Japan did with state support. <span class="src">[1, pp. 18–19]</span></div>
+        <div class="catch">Buyers are hard to find in a long downturn, government support was not yet concrete, and merging plants alone does not remove excess capacity. <span class="src">[1, p. 18]</span></div>
+      </div>
+      <div class="way">
+        <h3>Integrate with refining, US style</h3>
+        <div class="plan">US chemical firms bought refineries after the oil shocks. <span class="src">[1, p. 19]</span> S-Oil is building Korea's first COTC, the Shaheen project in Ulsan (over 9 trillion won, start planned for 2026). <span class="src">[1, p. 17]</span></div>
+        <div class="catch">The US could integrate because it produces oil and gas; Korea does not, so the reports expect smaller gains. <span class="src">[1, p. 19]</span> Shaheen also adds new capacity to an oversupplied market.</div>
+      </div>
+      <div class="way">
+        <h3>Move to specialty chemicals</h3>
+        <div class="plan">Follow Japan and Europe into high value resins and materials that China cannot easily replace. <span class="src">[1, pp. 27–28]</span></div>
+        <div class="catch">Functional resins were only 2.5% of Korean petrochemical output in 2023. Filling the gap left by commodity exports will take considerable time. <span class="src">[1, p. 27]</span></div>
+      </div>
+      <div class="way">
+        <h3>Find new export markets</h3>
+        <div class="plan">Sell more to the US and India. <span class="src">[1, p. 14]</span></div>
+        <div class="catch">Exports to the US are less than one fifth of those to China, and exports to India are about 17% of those to China. The Middle East is closer to India, and US tariff policy is uncertain. <span class="src">[1, p. 14]</span></div>
+      </div>
+      <div class="way">
+        <h3>Recycling, bioplastics and AI</h3>
+        <div class="plan">Chemical recycling, bioplastics, and AI for predictive maintenance and process control. <span class="src">[1, pp. 29–34]</span></div>
+        <div class="catch">These raise efficiency or open small new markets; the reports present them as growth options, not as a replacement for the lost volume.</div>
+      </div>
+    </div>
+    <p class="small muted">The last “catch” and the remark on Shaheen adding capacity are my own reading; the others follow the reports.
+      Numbers are those printed in the reports, with data up to 2024.</p>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <span class="section-title">References</span>
+      <div class="section-rule"></div>
+    </div>
+    <ol class="refs">
+      <li>Samil PwC Research Institute, <em>K-석유화학, 생존과 성장 전략</em> (K-Petrochemicals: Strategies for Survival and Growth), Industry Focus, May 2025. Page numbers refer to this report.</li>
+      <li>Samil PwC Research Institute, <em>위기의 K-석유화학, ‘팀 코리아’로 돌파하라</em> (K-Petrochemicals in Crisis: Break Through as “Team Korea”), Industry Focus, December 2024.</li>
+    </ol>
+  </section>
+
+</div>
+
+<footer>
+  &copy; 2026 Byungmin Chun &nbsp;·&nbsp; Korea University, Seoul
+</footer>
+
+</body>
+</html>
