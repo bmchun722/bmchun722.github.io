@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Byungmin Chun | Computational Electrochemist</title>
+<title>Byungmin Chun | Korea University</title>
 <style>
 :root {
   --navy: #0D1B2A;
@@ -94,6 +94,12 @@ section { padding: 3.5rem 0 1rem; }
 .more { font-family: system-ui, sans-serif; font-size: 13px; color: var(--text-muted); margin-top: 1.25rem; }
 .more a { color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--blue-light); }
 
+/* GALLERY */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.gallery figure { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.gallery img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.gallery figcaption { font-family: system-ui, sans-serif; font-size: 13px; color: var(--text-muted); padding: 0.6rem 0.9rem; }
+
 footer {
   margin-top: 3rem; padding: 2rem 2.5rem; text-align: center;
   font-family: system-ui, sans-serif; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border);
@@ -119,12 +125,13 @@ footer {
     <li><a href="interfaces.html">Ions at Interfaces</a></li>
     <li><a href="petrochemicals.html">Petrochemicals</a></li>
     <li><a href="polya.html">Pólya</a></li>
+    <li><a href="#gallery">Gallery</a></li>
   </ul>
 </nav>
 
 <div class="hero-bg">
   <div class="hero">
-    <span class="hero-label">Computational Electrochemist · Korea University</span>
+    <span class="hero-label">M.S. Student · Ringe Group · Korea University</span>
     <h1>Byungmin Chun</h1>
     <p class="hero-sub">
       Graduate researcher developing multiscale computational frameworks for CO₂ reduction reaction (CO₂RR) kinetics, combining Bayesian optimization, surrogate modeling, and sensitivity analysis to understand electrocatalytic mechanisms. Currently, I am investigating the rate-determining steps (RDS) toward C₂₊ multi-carbon products on copper.
@@ -210,6 +217,27 @@ footer {
         <span class="card-desc">The two page list from the front of <em>How to Solve It</em>: understand the problem, devise a plan, carry it out, look back.</span>
         <span class="card-go">Open →</span>
       </a>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="section-header">
+      <span class="section-title">Gallery</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="gallery">
+      <figure>
+        <a href="assets/gallery/ipam.jpg"><img src="assets/gallery/ipam.jpg" alt="Byungmin Chun presenting a poster at IPAM" loading="lazy" width="900" height="1200"></a>
+        <figcaption>IPAM</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/gallery/kcs2025fall.jpg"><img src="assets/gallery/kcs2025fall.jpg" alt="Byungmin Chun discussing a poster at KCS 2025 Fall" loading="lazy" width="800" height="1200"></a>
+        <figcaption>KCS 2025 Fall</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/gallery/juliacon2026.jpg"><img src="assets/gallery/juliacon2026.jpg" alt="Byungmin Chun presenting a poster at JuliaCon 2026" loading="lazy" width="900" height="1200"></a>
+        <figcaption>JuliaCon 2026</figcaption>
+      </figure>
     </div>
   </section>
 
