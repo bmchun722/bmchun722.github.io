@@ -95,9 +95,9 @@ section { padding: 3.5rem 0 1rem; }
 .more a { color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--blue-light); }
 
 /* GALLERY */
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
 .gallery figure { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-.gallery img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; }
 .gallery figcaption { font-family: system-ui, sans-serif; font-size: 13px; color: var(--text-muted); padding: 0.6rem 0.9rem; }
 
 footer {
@@ -228,7 +228,11 @@ footer {
     <div class="gallery">
       <figure>
         <a href="assets/gallery/ipam.jpg"><img src="assets/gallery/ipam.jpg" alt="Byungmin Chun presenting a poster at IPAM" loading="lazy" width="900" height="1200"></a>
-        <figcaption>IPAM</figcaption>
+        <figcaption>IPAM · poster</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/gallery/ipam-talk.jpg"><img src="assets/gallery/ipam-talk.jpg" alt="Byungmin Chun giving a talk at IPAM" loading="lazy" width="1600" height="720" style="object-position: 59% 50%"></a>
+        <figcaption>IPAM · talk</figcaption>
       </figure>
       <figure>
         <a href="assets/gallery/kcs2025fall.jpg"><img src="assets/gallery/kcs2025fall.jpg" alt="Byungmin Chun discussing a poster at KCS 2025 Fall" loading="lazy" width="800" height="1200"></a>
